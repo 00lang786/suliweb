@@ -5,34 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Suli | AI Workflow Portfolio</title>
     <style>
-        /* --- 全局变量与极简设计系统 --- */
+        /* --- 1. Design System & Variables --- */
         :root {
-            --bg-color: #f7f7f5;
+            --bg-main: #f8f9fa;
+            --bg-card: #ffffff;
             --text-primary: #111111;
-            --text-secondary: #555555;
-            --text-muted: #888888;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
             --accent-blue: #2563eb;
-            --accent-blue-light: rgba(37, 99, 235, 0.04);
-            --card-bg: #ffffff;
-            --card-border: 1px solid rgba(0, 0, 0, 0.06);
-            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
-            --card-shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.05);
-            --max-width: 1040px;
-            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            --transition-smooth: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+            --accent-blue-light: rgba(37, 99, 235, 0.05);
+            --border-color: rgba(0, 0, 0, 0.06);
+            --max-width: 960px;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --radius-lg: 12px;
+            --radius-md: 8px;
+            --radius-sm: 4px;
+            --transition: all 0.2s ease-in-out;
         }
 
+        /* --- 2. Reset & Base Styles --- */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: var(--font-sans);
         }
 
         html {
             scroll-behavior: smooth;
-            background-color: var(--bg-color);
+            background-color: var(--bg-main);
             color: var(--text-primary);
+            font-family: var(--font-sans);
             -webkit-font-smoothing: antialiased;
         }
 
@@ -48,109 +50,86 @@
         }
 
         section {
-            padding: 90px 0;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            padding: 80px 0;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: var(--transition-smooth);
-        }
-
-        /* --- 导航栏与高级语言切换按钮 --- */
+        /* --- 3. Header & Pill Navigation --- */
         header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            background-color: rgba(247, 247, 245, 0.85);
+            background-color: rgba(248, 249, 250, 0.85);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             z-index: 1000;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            border-bottom: 1px solid var(--border-color);
         }
 
-        .nav-container {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 18px 24px;
+        .nav-wrapper {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            height: 72px;
         }
 
-        .logo {
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 0.03em;
+        .nav-brand {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
         }
 
-        .logo span {
-            font-weight: 400;
+        .nav-brand span {
             color: var(--text-muted);
+            font-weight: 400;
         }
 
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-secondary);
-        }
-
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-
-        /* 胶囊双语切换组件 */
         .lang-switcher {
             display: inline-flex;
             background-color: rgba(0, 0, 0, 0.04);
             padding: 2px;
-            border-radius: 20px;
-            border: 1px solid rgba(0, 0, 0, 0.02);
+            border-radius: 30px;
         }
 
         .lang-btn {
             background: none;
             border: none;
-            padding: 4px 12px;
+            padding: 4px 14px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 500;
+            color: var(--text-secondary);
             cursor: pointer;
-            border-radius: 16px;
-            color: var(--text-muted);
-            transition: var(--transition-smooth);
+            border-radius: 20px;
+            transition: var(--transition);
         }
 
         .lang-btn.active {
-            background-color: var(--card-bg);
+            background-color: var(--bg-card);
             color: var(--text-primary);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+            font-weight: 600;
         }
 
-        /* --- HERO 模块 --- */
-        .hero-wrapper {
+        /* --- 4. Hero Section --- */
+        .hero-grid {
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 40px;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 48px;
             align-items: center;
         }
 
         .status-badge {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.06em;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
             color: var(--accent-blue);
-            margin-bottom: 20px;
+            background-color: var(--accent-blue-light);
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 24px;
         }
 
         .status-dot {
@@ -158,28 +137,22 @@
             height: 6px;
             background-color: var(--accent-blue);
             border-radius: 50%;
-            animation: pulse-dot 2s infinite;
-        }
-
-        @keyframes pulse-dot {
-            0% { transform: scale(0.95); opacity: 0.4; }
-            50% { transform: scale(1.15); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.4; }
+            display: inline-block;
         }
 
         .hero-title {
-            font-size: 42px;
+            font-size: 38px;
             font-weight: 700;
             line-height: 1.25;
             letter-spacing: -0.02em;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .hero-subtitle {
-            font-size: 16px;
+            font-size: 15px;
             color: var(--text-secondary);
-            line-height: 1.6;
             margin-bottom: 28px;
+            max-width: 520px;
         }
 
         .hero-tags {
@@ -188,97 +161,75 @@
             gap: 8px;
         }
 
-        .hero-tag-item {
+        .tag-pill {
             font-size: 12px;
-            color: var(--text-muted);
-            background-color: rgba(0,0,0,0.03);
-            padding: 4px 10px;
-            border-radius: 4px;
-            border: var(--card-border);
+            color: var(--text-secondary);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 4px 12px;
+            border-radius: var(--radius-sm);
         }
 
-        /* 抽象 AI Workflow Desk 视觉生成区 */
-        .hero-visual-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding-left: 20px;
-        }
-
-        .workflow-desk-mock {
-            width: 100%;
-            max-width: 380px;
-            aspect-ratio: 1 / 1;
-            background-color: var(--card-bg);
-            border: var(--card-border);
-            border-radius: 16px;
-            box-shadow: var(--card-shadow);
+        /* Abstract AI Workflow Desk Visual */
+        .visual-desk {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
             padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            position: relative;
+            gap: 10px;
         }
 
-        .desk-header-line {
+        .desk-header {
             display: flex;
-            gap: 6px;
-            margin-bottom: 16px;
+            gap: 4px;
+            margin-bottom: 6px;
         }
 
-        .desk-dot-ui {
-            width: 8px;
-            height: 8px;
+        .desk-dot {
+            width: 5px;
+            height: 5px;
+            background-color: rgba(0, 0, 0, 0.1);
             border-radius: 50%;
-            background-color: rgba(0,0,0,0.08);
         }
 
-        .desk-node-box {
-            border: 1px dashed rgba(0, 0, 0, 0.08);
-            border-radius: 8px;
-            padding: 14px;
-            margin-bottom: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            background-color: rgba(0,0,0,0.005);
-        }
-
-        .desk-chip {
+        .desk-item {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-main);
+            color: var(--text-secondary);
             display: inline-flex;
             align-items: center;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            padding: 5px 10px;
-            border-radius: 6px;
-            border: var(--card-border);
-            background: var(--card-bg);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
             width: fit-content;
         }
 
-        .desk-chip.blue-accent {
-            color: var(--accent-blue);
-            background-color: var(--accent-blue-light);
+        .desk-item.main {
             border-color: rgba(37, 99, 235, 0.15);
+            background-color: var(--accent-blue-light);
+            color: var(--accent-blue);
+            font-weight: 600;
         }
 
-        .desk-flow-arrow {
-            text-align: center;
-            color: rgba(0, 0, 0, 0.15);
-            font-size: 12px;
-            margin: 2px 0;
+        .desk-arrow {
+            font-size: 10px;
+            color: var(--text-muted);
+            padding-left: 12px;
+            margin: -4px 0;
         }
 
-        /* --- WHAT I'M BUILDING AROUND 模块 --- */
+        /* --- 5. Core Layout Components --- */
         .section-header {
             margin-bottom: 40px;
             max-width: 680px;
         }
 
         .section-title {
-            font-size: 26px;
+            font-size: 22px;
             font-weight: 700;
             letter-spacing: -0.01em;
             margin-bottom: 10px;
@@ -293,486 +244,441 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
-            margin-bottom: 32px;
         }
 
-        .portfolio-card {
-            background-color: var(--card-bg);
-            border: var(--card-border);
-            border-radius: 12px;
-            padding: 28px;
-            box-shadow: var(--card-shadow);
-            transition: var(--transition-smooth);
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
         }
 
-        .portfolio-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--card-shadow-hover);
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: rgba(0, 0, 0, 0.12);
         }
 
         .card-title {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
         }
 
-        .card-body {
-            font-size: 14px;
+        .card-text {
+            font-size: 13px;
             color: var(--text-secondary);
             margin-bottom: 20px;
-            min-height: 66px;
             line-height: 1.5;
         }
 
-        .card-keywords {
+        .card-meta {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
         }
 
-        .kw-badge {
+        .meta-pill {
             font-size: 11px;
             font-family: monospace;
             color: var(--text-muted);
-            background-color: rgba(0, 0, 0, 0.03);
-            padding: 2px 6px;
-            border-radius: 4px;
+            background-color: var(--bg-main);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
         }
 
-        /* 轻量背景融合框 */
-        .b2b-background-note {
-            background-color: var(--card-bg);
-            border: var(--card-border);
-            border-radius: 8px;
+        .bg-context-note {
+            margin-top: 32px;
             padding: 16px 20px;
+            background-color: var(--bg-card);
+            border-left: 2px solid var(--accent-blue);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
             font-size: 13px;
-            color: var(--text-secondary);
-            line-height: 1.6;
-            border-left: 3px solid var(--accent-blue);
-        }
-
-        /* --- FEATURED PROJECT 主项目模块 --- */
-        .featured-wrapper {
-            background-color: #ffffff;
-            border-radius: 16px;
-            padding: 50px 40px;
-            border: var(--card-border);
-            box-shadow: var(--card-shadow);
-        }
-
-        .project-meta {
-            margin-bottom: 36px;
-            border-bottom: 1px dashed rgba(0,0,0,0.06);
-            padding-bottom: 30px;
-        }
-
-        .project-label {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--accent-blue);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 8px;
-        }
-
-        .project-name {
-            font-size: 26px;
-            font-weight: 700;
-            letter-spacing: -0.01em;
-            margin-bottom: 14px;
-        }
-
-        .project-desc {
-            font-size: 15px;
-            color: var(--text-primary);
-            line-height: 1.6;
-            margin-bottom: 12px;
-        }
-
-        .project-note {
-            font-size: 14px;
-            color: var(--text-secondary);
-            background-color: var(--bg-color);
-            padding: 14px 18px;
-            border-radius: 6px;
-            border-left: 2px solid rgba(0,0,0,0.15);
-        }
-
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            margin-bottom: 40px;
-        }
-
-        .mini-feature-card {
-            border: var(--card-border);
-            border-radius: 8px;
-            padding: 18px;
-            background-color: var(--bg-color);
-        }
-
-        .f-title {
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .f-desc {
-            font-size: 12px;
             color: var(--text-secondary);
             line-height: 1.5;
         }
 
-        /* 紧凑可视化产品工作流 */
-        .flow-container {
-            background-color: var(--bg-color);
-            border-radius: 8px;
-            padding: 24px;
-            margin-bottom: 40px;
-            border: var(--card-border);
+        /* --- 6. Featured Project Module --- */
+        .featured-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
         }
 
-        .flow-header-title {
+        .project-header {
+            margin-bottom: 32px;
+        }
+
+        .project-tag {
             font-size: 11px;
             font-weight: 700;
-            color: var(--text-muted);
+            color: var(--accent-blue);
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 18px;
-            text-align: center;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            display: block;
         }
 
-        .flow-line-steps {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: relative;
+        .project-title {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 12px;
         }
 
-        .flow-node-step {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            z-index: 2;
-            background-color: var(--bg-color);
-            padding: 0 4px;
-            flex: 1;
-            text-align: center;
+        .project-desc {
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            line-height: 1.6;
         }
 
-        .node-circle {
-            width: 6px;
-            height: 6px;
-            background-color: var(--text-muted);
-            border-radius: 50%;
+        .project-note {
+            font-size: 13px;
+            color: var(--text-secondary);
+            background-color: var(--bg-main);
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            border-left: 2px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .mini-card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 18px;
+        }
+
+        .mini-title {
+            font-size: 13px;
+            font-weight: 600;
             margin-bottom: 6px;
         }
 
-        .node-text {
-            font-size: 11px;
-            font-weight: 500;
+        .mini-desc {
+            font-size: 12px;
             color: var(--text-secondary);
+            line-height: 1.4;
         }
 
-        .flow-connecting-line {
-            position: absolute;
-            top: 2px;
-            left: 5%;
-            width: 90%;
-            height: 1px;
-            background-color: rgba(0, 0, 0, 0.08);
-            z-index: 1;
+        /* Flowchart Alignment */
+        .flow-wrapper {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 40px;
         }
 
-        /* 内部嵌入式轻量 Product Thinking 块 */
-        .embedded-thinking-box {
-            border-top: 1px solid rgba(0, 0, 0, 0.06);
-            padding-top: 36px;
+        .flow-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+            text-align: center;
         }
 
-        .thinking-section-title {
-            font-size: 15px;
+        .flow-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .flow-node {
+            font-size: 11px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            flex: 1;
+            min-width: 105px;
+        }
+
+        .flow-sep {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Product Thinking Component */
+        .thinking-wrapper {
+            border-top: 1px solid var(--border-color);
+            padding-top: 32px;
+        }
+
+        .thinking-heading {
+            font-size: 13px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             margin-bottom: 20px;
             color: var(--text-primary);
         }
 
-        .grid-3-clean {
+        .tradeoff-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 24px;
         }
 
-        .thinking-cell-item {
+        .tradeoff-cell {
             display: flex;
             flex-direction: column;
         }
 
-        .t-label {
-            font-size: 14px;
+        .tradeoff-title {
+            font-size: 13px;
             font-weight: 600;
             margin-bottom: 6px;
-            letter-spacing: -0.01em;
         }
 
-        .t-desc {
-            font-size: 13px;
+        .tradeoff-desc {
+            font-size: 12px;
             color: var(--text-secondary);
-            line-height: 1.5;
+            line-height: 1.4;
             margin-bottom: 12px;
+            flex-grow: 1;
         }
 
-        .t-decision-tag {
-            font-size: 11px;
+        .decision-badge {
+            font-size: 10px;
             font-weight: 700;
             color: var(--accent-blue);
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-bottom: 2px;
+            letter-spacing: 0.02em;
+            margin-bottom: 4px;
         }
 
-        .t-decision-value {
-            font-size: 12px;
-            color: var(--text-primary);
-            line-height: 1.4;
-            background-color: var(--accent-blue-light);
-            padding: 8px 12px;
-            border-radius: 4px;
-            border-left: 2px solid var(--accent-blue);
-        }
-
-        /* --- OTHER EXPERIMENTS 其他项目模块 --- */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .exp-tag-row {
-            display: flex;
-            gap: 6px;
-            margin-top: 14px;
-        }
-
-        .exp-label {
+        .decision-box {
             font-size: 11px;
-            color: var(--text-muted);
-            background-color: rgba(0,0,0,0.03);
-            padding: 2px 6px;
-            border-radius: 4px;
+            background-color: var(--accent-blue-light);
+            border-left: 2px solid var(--accent-blue);
+            padding: 6px 10px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            line-height: 1.35;
         }
 
-        /* --- CONTACT 模块 --- */
+        /* --- 7. Contact Section --- */
         .contact-box {
             background-color: #111111;
             color: #ffffff;
-            border-radius: 16px;
-            padding: 70px 40px;
+            border-radius: var(--radius-lg);
+            padding: 56px 40px;
             text-align: center;
         }
 
-        .contact-headline {
-            font-size: 32px;
+        .contact-title {
+            font-size: 24px;
             font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 14px;
-            line-height: 1.3;
+            letter-spacing: -0.01em;
+            margin-bottom: 12px;
         }
 
-        .contact-subtext {
-            font-size: 15px;
-            color: rgba(255, 255, 255, 0.6);
+        .contact-text {
+            font-size: 14px;
+            color: #9ca3af;
             max-width: 560px;
-            margin: 0 auto 32px auto;
+            margin: 0 auto 28px auto;
+            line-height: 1.5;
         }
 
-        .action-button-group {
+        .btn-group {
             display: flex;
-            gap: 12px;
             justify-content: center;
-            margin-bottom: 32px;
+            gap: 12px;
+            margin-bottom: 28px;
         }
 
-        .action-btn {
+        .btn {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             padding: 8px 20px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
-            border-radius: 6px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            transition: var(--transition);
             cursor: pointer;
-            transition: var(--transition-smooth);
         }
 
-        .btn-filled {
+        .btn-primary {
             background-color: #ffffff;
             color: #111111;
             border: 1px solid #ffffff;
         }
 
-        .btn-filled:hover {
-            background-color: rgba(255,255,255,0.9);
+        .btn-primary:hover {
+            background-color: #e5e7eb;
         }
 
-        .btn-outline {
+        .btn-secondary {
             background-color: transparent;
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
-        .btn-outline:hover {
+        .btn-secondary:hover {
             border-color: #ffffff;
         }
 
-        .email-link {
-            font-size: 16px;
-            font-weight: 400;
-            color: #ffffff;
-            text-decoration: underline;
-            text-underline-offset: 4px;
+        .email-display {
+            font-size: 13px;
+            color: #9ca3af;
+            letter-spacing: 0.01em;
         }
 
-        /* --- 页脚 --- */
+        .email-display a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        /* --- 8. Footer --- */
         footer {
-            padding: 36px 0;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
             text-align: center;
             font-size: 12px;
             color: var(--text-muted);
         }
 
-        /* --- 响应式媒体查询规则 --- */
-        @media (max-width: 992px) {
-            .hero-wrapper { grid-template-columns: 1fr; gap: 40px; }
-            .hero-visual-container { padding-left: 0; justify-content: flex-start; }
-            .grid-3, .grid-3-clean { grid-template-columns: 1fr; gap: 20px; }
-            .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        /* --- 9. Responsive Breakpoints --- */
+        @media (max-width: 868px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .visual-desk {
+                max-width: 100%;
+            }
+            .grid-3, .tradeoff-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
         }
 
-        @media (max-width: 768px) {
-            section { padding: 60px 0; }
-            .nav-links a:not(.lang-switcher) { display: none; }
-            .hero-title { font-size: 32px; }
-            .featured-wrapper { padding: 30px 20px; }
-            .grid-4, .grid-2 { grid-template-columns: 1fr; }
-            .flow-line-steps { flex-direction: column; gap: 16px; align-items: flex-start; padding-left: 10px; }
-            .flow-connecting-line { left: 12px; top: 0; width: 1px; height: 100%; }
-            .flow-node-step { flex-direction: row; gap: 12px; padding: 2px 0; text-align: left; }
-            .node-circle { margin-bottom: 0; }
-            .contact-box { padding: 40px 20px; }
-            .contact-headline { font-size: 24px; }
-            .action-button-group { flex-direction: column; max-width: 260px; margin: 0 auto 24px auto; }
+        @media (max-width: 640px) {
+            body { padding-top: 64px; }
+            section { padding: 48px 0; }
+            .hero-title { font-size: 28px; }
+            .featured-box { padding: 24px; }
+            .feature-mini-grid, .grid-2 { grid-template-columns: 1fr; }
+            .flow-steps { flex-direction: column; gap: 4px; }
+            .flow-sep { transform: rotate(90deg); margin: 2px 0; }
+            .flow-node { width: 100%; }
+            .btn-group { flex-direction: column; align-items: center; gap: 8px; }
+            .btn { width: 100%; max-width: 240px; justify-content: center; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="nav-container">
-            <div class="logo">Suli <span>/ Portfolio</span></div>
-            <nav class="nav-links">
-                <a href="#hero" data-i18n="nav-intro">INTRO</a>
-                <a href="#direction" data-i18n="nav-direction">DIRECTION</a>
-                <a href="#featured" data-i18n="nav-featured">FEATURED</a>
-                <a href="#experiments" data-i18n="nav-experiments">EXPERIMENTS</a>
-                <a href="#contact" data-i18n="nav-contact">CONTACT</a>
-                
+        <div class="container nav-wrapper">
+            <div class="nav-brand">Suli <span>| AI Workflow Portfolio</span></div>
+            <div class="nav-right">
                 <div class="lang-switcher">
                     <button class="lang-btn active" id="btn-en">EN</button>
                     <button class="lang-btn" id="btn-zh">中文</button>
                 </div>
-            </nav>
+            </div>
         </div>
     </header>
 
     <section id="hero">
-        <div class="container">
-            <div class="hero-wrapper">
-                <div class="hero-text-block">
-                    <div class="status-badge">
-                        <span class="status-dot"></span>
-                        <span data-i18n="hero-status">BUILDING · LEARNING · OPEN TO WORK</span>
-                    </div>
-                    
-                    <h1 class="hero-title" id="hero-title" data-i18n="hero-title">Hi, I'm Suli.<br>I make messy workflows<br>a little easier with AI.</h1>
-                    <p class="hero-subtitle" data-i18n="hero-subtitle">Product manager exploring AI assistants, onboarding workflows, job search tools, and structured decision-making.</p>
-                    
-                    <div class="hero-tags">
-                        <span class="hero-tag-item" data-i18n="tag-1">AI Product</span>
-                        <span class="hero-tag-item" data-i18n="tag-2">Workflow Design</span>
-                        <span class="hero-tag-item" data-i18n="tag-3">Workplace AI</span>
-                        <span class="hero-tag-item" data-i18n="tag-4">Onboarding</span>
-                        <span class="hero-tag-item" data-i18n="tag-5">Job Search Tools</span>
-                    </div>
+        <div class="container hero-grid">
+            <div class="hero-left">
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    <span data-i18n="hero-status">STATUS: BUILDING · LEARNING · OPEN TO WORK</span>
                 </div>
-
-                <div class="hero-visual-container">
-                    <div class="workflow-desk-mock">
-                        <div class="desk-header-line">
-                            <span class="desk-dot-ui"></span>
-                            <span class="desk-dot-ui"></span>
-                            <span class="desk-dot-ui"></span>
-                        </div>
-                        <div class="desk-node-box">
-                            <span class="desk-chip">Workplace AI</span>
-                            <div class="desk-flow-arrow">↓</div>
-                            <span class="desk-chip">Onboarding Copilot</span>
-                            <div class="desk-flow-arrow">↓</div>
-                            <span class="desk-chip">OfferPilot</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span class="desk-chip blue-accent">Structured Output</span>
-                            <span class="desk-chip blue-accent">Feedback Loop</span>
-                        </div>
+                <h1 class="hero-title" data-i18n="hero-title">Hi, I'm Suli.<br>I make messy workflows<br>a little easier with AI.</h1>
+                <p class="hero-subtitle" data-i18n="hero-subtitle">Product manager exploring AI assistants, onboarding workflows, job search tools, and structured decision-making.</p>
+                <div class="hero-tags">
+                    <span class="tag-pill" data-i18n="tag-1">AI Product</span>
+                    <span class="tag-pill" data-i18n="tag-2">Workflow Design</span>
+                    <span class="tag-pill" data-i18n="tag-3">Workplace AI</span>
+                    <span class="tag-pill" data-i18n="tag-4">Onboarding</span>
+                    <span class="tag-pill" data-i18n="tag-5">Job Search Tools</span>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="visual-desk">
+                    <div class="desk-header">
+                        <span class="desk-dot"></span>
+                        <span class="desk-dot"></span>
+                        <span class="desk-dot"></span>
+                    </div>
+                    <div class="desk-item">Workplace AI</div>
+                    <div class="desk-arrow">↓</div>
+                    <div class="desk-item">Onboarding Copilot</div>
+                    <div class="desk-arrow">↓</div>
+                    <div class="desk-item">OfferPilot</div>
+                    <div style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;">
+                        <span class="desk-item main">Structured Output</span>
+                        <span class="desk-item main">Feedback Loop</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="direction">
+    <section id="direction" style="background-color: rgba(0,0,0,0.005); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title" data-i18n="build-title">What I'm Building Around</h2>
                 <p class="section-lead" data-i18n="build-lead">I’m interested in how AI can help people turn scattered information, repetitive tasks, and unclear decisions into structured workflows.</p>
             </div>
-
             <div class="grid-3">
-                <div class="portfolio-card">
+                <div class="card">
                     <h3 class="card-title" data-i18n="c1-title">Workplace AI</h3>
-                    <p class="card-body" data-i18n="c1-body">AI assistants for document summarization, meeting notes, task organization, and structured workplace outputs.</p>
-                    <div class="card-keywords">
-                        <span class="kw-badge">Feishu Bot</span>
-                        <span class="kw-badge">Meeting Notes</span>
-                        <span class="kw-badge">Structured Output</span>
+                    <p class="card-text" data-i18n="c1-body">AI assistants for document summarization, meeting notes, task organization, and structured workplace outputs.</p>
+                    <div class="card-meta">
+                        <span class="meta-pill">Feishu Bot</span>
+                        <span class="meta-pill">Meeting Notes</span>
+                        <span class="meta-pill">Structured Output</span>
                     </div>
                 </div>
-
-                <div class="portfolio-card">
+                <div class="card">
                     <h3 class="card-title" data-i18n="c2-title">Onboarding Workflow</h3>
-                    <p class="card-body" data-i18n="c2-body">AI-guided onboarding for new employees, covering company knowledge, process guidance, role-based tasks, and common Q&A.</p>
-                    <div class="card-keywords">
-                        <span class="kw-badge">Knowledge Base</span>
-                        <span class="kw-badge">Task Guidance</span>
-                        <span class="kw-badge">New Hire</span>
+                    <p class="card-text" data-i18n="c2-body">AI-guided onboarding for new employees, covering company knowledge, process guidance, role-based tasks, and common Q&A.</p>
+                    <div class="card-meta">
+                        <span class="meta-pill">Knowledge Base</span>
+                        <span class="meta-pill">Task Guidance</span>
+                        <span class="meta-pill">New Hire</span>
                     </div>
                 </div>
-
-                <div class="portfolio-card">
+                <div class="card">
                     <h3 class="card-title" data-i18n="c3-title">Job Search AI</h3>
-                    <p class="card-body" data-i18n="c3-body">AI tools for JD analysis, resume matching, interview preparation, and post-interview review.</p>
-                    <div class="card-keywords">
-                        <span class="kw-badge">OfferPilot</span>
-                        <span class="kw-badge">Resume Matching</span>
-                        <span class="kw-badge">Interview Review</span>
+                    <p class="card-text" data-i18n="c3-body">AI tools for JD analysis, resume matching, interview preparation, and post-interview review.</p>
+                    <div class="card-meta">
+                        <span class="meta-pill">OfferPilot</span>
+                        <span class="meta-pill">Resume Matching</span>
+                        <span class="meta-pill">Interview Review</span>
                     </div>
                 </div>
             </div>
-
-            <div class="b2b-background-note" data-i18n="build-note">
+            <div class="bg-context-note" data-i18n="build-note">
                 My B2B workflow background helps me think about AI products not as chatbots, but as structured systems with states, exceptions, and feedback loops.
             </div>
         </div>
@@ -780,84 +686,73 @@
 
     <section id="featured">
         <div class="container">
-            <div class="featured-wrapper">
-                <div class="project-meta">
-                    <div class="project-label" data-i18n="feat-label">Featured Project</div>
-                    <h3 class="project-name">Workplace AI Assistant｜企业 AI 工作助手</h3>
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="feat-title">Featured Project</h2>
+            </div>
+            <div class="featured-box">
+                <div class="project-header">
+                    <span class="project-tag" data-i18n="feat-tag">Workplace AI Assistant</span>
+                    <h3 class="project-title" data-i18n="feat-name">Workplace AI Assistant</h3>
                     <p class="project-desc" data-i18n="feat-desc">A workplace AI assistant based on Feishu bot interaction, designed for document summarization, meeting notes, task organization, and structured output in enterprise collaboration scenarios.</p>
                     <p class="project-note" data-i18n="feat-note">The goal is not to replace workplace tools, but to reduce the cost of finding information, summarizing context, and turning scattered messages into clear next steps.</p>
                 </div>
 
-                <div class="grid-4">
-                    <div class="mini-feature-card">
-                        <div class="f-title">Document Summary</div>
-                        <div class="f-desc" data-i18n="f1-desc">Summarize long documents into key points, risks, and follow-up actions.</div>
+                <div class="feature-mini-grid">
+                    <div class="mini-card">
+                        <div class="mini-title" data-i18n="f1-title">Document Summary</div>
+                        <div class="mini-desc" data-i18n="f1-desc">Summarize long documents into key points, risks, and follow-up actions.</div>
                     </div>
-                    <div class="mini-feature-card">
-                        <div class="f-title">Meeting Notes</div>
-                        <div class="f-desc" data-i18n="f2-desc">Turn meeting content into structured summaries, decisions, and task lists.</div>
+                    <div class="mini-card">
+                        <div class="mini-title" data-i18n="f2-title">Meeting Notes</div>
+                        <div class="mini-desc" data-i18n="f2-desc">Turn meeting content into structured summaries, decisions, and task lists.</div>
                     </div>
-                    <div class="mini-feature-card">
-                        <div class="f-title">Task Organizer</div>
-                        <div class="f-desc" data-i18n="f3-desc">Extract action items from conversations and organize them by owner, priority, and status.</div>
+                    <div class="mini-card">
+                        <div class="mini-title" data-i18n="f3-title">Task Organizer</div>
+                        <div class="mini-desc" data-i18n="f3-desc">Extract action items from conversations and organize them by owner, priority, and status.</div>
                     </div>
-                    <div class="mini-feature-card">
-                        <div class="f-title">Structured Output</div>
-                        <div class="f-desc" data-i18n="f4-desc">Generate reusable formats for reports, PRD drafts, review notes, and project updates.</div>
-                    </div>
-                </div>
-
-                <div class="flow-container">
-                    <div class="flow-header-title" data-i18n="flow-title">Product Workflow Lifecycle</div>
-                    <div class="flow-line-steps">
-                        <div class="flow-connecting-line"></div>
-                        <div class="flow-node-step">
-                            <span class="node-circle"></span>
-                            <span class="node-text" data-i18n="step-1">Message / File Input</span>
-                        </div>
-                        <div class="flow-node-step">
-                            <span class="node-circle"></span>
-                            <span class="node-text" data-i18n="step-2">Intent Understanding</span>
-                        </div>
-                        <div class="flow-node-step">
-                            <span class="node-circle"></span>
-                            <span class="node-text" data-i18n="step-3">Tool or Prompt Routing</span>
-                        </div>
-                        <div class="flow-node-step">
-                            <span class="node-circle"></span>
-                            <span class="node-text" data-i18n="step-4">Structured Generation</span>
-                        </div>
-                        <div class="flow-node-step">
-                            <span class="node-circle"></span>
-                            <span class="node-text" data-i18n="step-5">User Review</span>
-                        </div>
-                        <div class="flow-node-step">
-                            <span class="node-circle"></span>
-                            <span class="node-text" data-i18n="step-6">Follow-up Action</span>
-                        </div>
+                    <div class="mini-card">
+                        <div class="mini-title" data-i18n="f4-title">Structured Output</div>
+                        <div class="mini-desc" data-i18n="f4-desc">Generate reusable formats for reports, PRD drafts, review notes, and project updates.</div>
                     </div>
                 </div>
 
-                <div class="embedded-thinking-box">
-                    <h4 class="thinking-section-title" data-i18n="think-title">Product Thinking</h4>
-                    <div class="grid-3-clean">
-                        <div class="thinking-cell-item">
-                            <div class="t-label">Chatbot vs. Workflow</div>
-                            <div class="t-desc" data-i18n="t1-desc">A chatbot is flexible, but workplace tasks need stable output formats and repeatable processes.</div>
-                            <div class="t-decision-tag" data-i18n="decision-lbl">Decision</div>
-                            <div class="t-decision-value" data-i18n="t1-dec">Design around common workplace workflows instead of open-ended chatting.</div>
+                <div class="flow-wrapper">
+                    <div class="flow-title" data-i18n="flow-title">Product Workflow Pipeline</div>
+                    <div class="flow-steps">
+                        <div class="flow-node" data-i18n="step-1">Message / File Input</div>
+                        <div class="flow-sep">→</div>
+                        <div class="flow-node" data-i18n="step-2">Intent Understanding</div>
+                        <div class="flow-sep">→</div>
+                        <div class="flow-node" data-i18n="step-3">Tool or Prompt Routing</div>
+                        <div class="flow-sep">→</div>
+                        <div class="flow-node" data-i18n="step-4">Structured Generation</div>
+                        <div class="flow-sep">→</div>
+                        <div class="flow-node" data-i18n="step-5">User Review</div>
+                        <div class="flow-sep">→</div>
+                        <div class="flow-node" data-i18n="step-6">Follow-up Action</div>
+                    </div>
+                </div>
+
+                <div class="thinking-wrapper">
+                    <h4 class="thinking-heading" data-i18n="think-title">Product Thinking</h4>
+                    <div class="tradeoff-grid">
+                        <div class="tradeoff-cell">
+                            <div class="tradeoff-title" data-i18n="t1-title">Chatbot vs. Workflow</div>
+                            <div class="tradeoff-desc" data-i18n="t1-desc">A chatbot is flexible, but workplace tasks need stable output formats and repeatable processes.</div>
+                            <div class="decision-badge" data-i18n="decision-lbl">Decision</div>
+                            <div class="decision-box" data-i18n="t1-dec">Design around common workplace workflows instead of open-ended chatting.</div>
                         </div>
-                        <div class="thinking-cell-item">
-                            <div class="t-label">Automation vs. Human Review</div>
-                            <div class="t-desc" data-i18n="t2-desc">AI can summarize and organize quickly, but workplace decisions still need human confirmation.</div>
-                            <div class="t-decision-tag" data-i18n="decision-lbl">Decision</div>
-                            <div class="t-decision-value" data-i18n="t2-dec">Let AI prepare structured drafts, while users keep the final review and decision.</div>
+                        <div class="tradeoff-cell">
+                            <div class="tradeoff-title" data-i18n="t2-title">Automation vs. Human Review</div>
+                            <div class="tradeoff-desc" data-i18n="t2-desc">AI can summarize and organize quickly, but workplace decisions still need human confirmation.</div>
+                            <div class="decision-badge" data-i18n="decision-lbl">Decision</div>
+                            <div class="decision-box" data-i18n="t2-dec">Let AI prepare structured drafts, while users keep the final review and decision.</div>
                         </div>
-                        <div class="thinking-cell-item">
-                            <div class="t-label">Knowledge Access vs. Permission Boundary</div>
-                            <div class="t-desc" data-i18n="t3-desc">Enterprise AI becomes more useful with more context, but workplace data requires clear permission boundaries.</div>
-                            <div class="t-decision-tag" data-i18n="decision-lbl">Decision</div>
-                            <div class="t-decision-value" data-i18n="t3-dec">Treat permission and data scope as part of the product design, not just a technical detail.</div>
+                        <div class="tradeoff-cell">
+                            <div class="tradeoff-title" data-i18n="t3-title">Knowledge Access vs. Permission Boundary</div>
+                            <div class="tradeoff-desc" data-i18n="t3-desc">Enterprise AI becomes more useful with more context, but workplace data requires clear permission boundaries.</div>
+                            <div class="decision-badge" data-i18n="decision-lbl">Decision</div>
+                            <div class="decision-box" data-i18n="t3-dec">Treat permission and data scope as part of the product design, not just a technical detail.</div>
                         </div>
                     </div>
                 </div>
@@ -865,212 +760,212 @@
         </div>
     </section>
 
-    <section id="experiments">
+    <section id="experiments" style="background-color: rgba(0,0,0,0.005); border-top: 1px solid var(--border-color);">
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title" data-i18n="exp-title">Other AI Experiments</h2>
             </div>
-
             <div class="grid-2">
-                <div class="portfolio-card">
-                    <h3 class="card-title">Onboarding Copilot｜新员工入职助手</h3>
-                    <p class="card-body" data-i18n="exp1-desc">An AI-guided onboarding assistant for new employees, helping them understand company policies, internal tools, team workflows, role-based tasks, and common questions.</p>
-                    <div class="exp-tag-row">
-                        <span class="exp-label">Onboarding</span>
-                        <span class="exp-label">Knowledge Q&A</span>
-                        <span class="exp-label">Task Guidance</span>
+                <div class="card">
+                    <h3 class="card-title" data-i18n="exp1-title">Onboarding Copilot｜新员工入职助手</h3>
+                    <p class="card-text" data-i18n="exp1-desc">An AI-guided onboarding assistant for new employees, helping them understand company policies, internal tools, team workflows, role-based tasks, and common questions.</p>
+                    <div class="card-meta">
+                        <span class="meta-pill">Onboarding</span>
+                        <span class="meta-pill">Knowledge Q&A</span>
+                        <span class="meta-pill">Task Guidance</span>
                     </div>
                 </div>
-
-                <div class="portfolio-card">
-                    <h3 class="card-title">OfferPilot｜AI Job Search Copilot</h3>
-                    <p class="card-body" data-i18n="exp2-desc">An AI job search assistant covering JD analysis, resume matching, resume editing, interview preparation, and interview review.</p>
-                    <div class="exp-tag-row">
-                        <span class="exp-label">Job Search</span>
-                        <span class="exp-label">Resume Matching</span>
-                        <span class="exp-label">Interview Review</span>
+                <div class="card">
+                    <h3 class="card-title" data-i18n="exp2-title">OfferPilot｜AI Job Search Copilot</h3>
+                    <p class="card-text" data-i18n="exp2-desc">An AI job search assistant covering JD analysis, resume matching, resume editing, interview preparation, and interview review.</p>
+                    <div class="card-meta">
+                        <span class="meta-pill">Job Search</span>
+                        <span class="meta-pill">Resume Matching</span>
+                        <span class="meta-pill">Interview Review</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="contact-section">
+    <section id="contact">
         <div class="container">
             <div class="contact-box">
-                <h2 class="contact-headline" data-i18n="contact-title">Still learning, still building, still making things clearer.</h2>
-                <p class="contact-subtext" data-i18n="contact-desc">I’m open to product roles in AI, workplace productivity, onboarding workflows, and B2B SaaS. I’m also collecting feedback on my AI workflow experiments.</p>
-                
-                <div class="action-button-group">
-                    <a href="mailto:zimenglu99@gmail.com" class="action-btn btn-filled" data-i18n="btn-contact">Contact Me</a>
-                    <a href="#" class="action-btn btn-outline" data-i18n="btn-resume">View Resume</a>
-                    <a href="#direction" class="action-btn btn-outline" data-i18n="btn-projects">View Projects</a>
+                <h2 class="contact-title" data-i18n="contact-title">Still learning, still building, still making things clearer.</h2>
+                <p class="contact-text" data-i18n="contact-desc">I’m open to product roles in AI, workplace productivity, onboarding workflows, and B2B SaaS. I’m also collecting feedback on my AI workflow experiments.</p>
+                <div class="btn-group">
+                    <a href="mailto:zimenglu99@gmail.com" class="btn btn-primary" data-i18n="btn-contact">Contact Me</a>
+                    <a href="#" class="btn btn-secondary" data-i18n="btn-resume">View Resume</a>
+                    <a href="#direction" class="btn btn-secondary" data-i18n="btn-projects">View Projects</a>
                 </div>
-                
-                <a href="mailto:zimenglu99@gmail.com" class="email-link">zimenglu99@gmail.com</a>
+                <div class="email-display">
+                    Email: <a href="mailto:zimenglu99@gmail.com">zimenglu99@gmail.com</a>
+                </div>
             </div>
         </div>
     </section>
 
     <footer>
-        <div class="container">
-            <p data-i18n="footer-text">Designed and built as an AI workflow portfolio project by Suli.</p>
+        <div class="container" data-i18n="footer-text">
+            Designed and built as an AI workflow portfolio project by Suli.
         </div>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // 双语核心语言字典字典表
-            const i18nDictionary = {
-                en: {
-                    "nav-intro": "INTRO",
-                    "nav-direction": "DIRECTION",
-                    "nav-featured": "FEATURED",
-                    "nav-experiments": "EXPERIMENTS",
-                    "nav-contact": "CONTACT",
-                    "hero-status": "BUILDING · LEARNING · OPEN TO WORK",
-                    "hero-title": "Hi, I'm Suli.<br>I make messy workflows<br>a little easier with AI.",
-                    "hero-subtitle": "Product manager exploring AI assistants, onboarding workflows, job search tools, and structured decision-making.",
-                    "tag-1": "AI Product",
-                    "tag-2": "Workflow Design",
-                    "tag-3": "Workplace AI",
-                    "tag-4": "Onboarding",
-                    "tag-5": "Job Search Tools",
-                    "build-title": "What I'm Building Around",
-                    "build-lead": "I’m interested in how AI can help people turn scattered information, repetitive tasks, and unclear decisions into structured workflows.",
-                    "c1-title": "Workplace AI",
-                    "c1-body": "AI assistants for document summarization, meeting notes, task organization, and structured workplace outputs.",
-                    "c2-title": "Onboarding Workflow",
-                    "c2-body": "AI-guided onboarding for new employees, covering company knowledge, process guidance, role-based tasks, and common Q&A.",
-                    "c3-title": "Job Search AI",
-                    "c3-body": "AI tools for JD analysis, resume matching, interview preparation, and post-interview review.",
-                    "build-note": "My B2B workflow background helps me think about AI products not as chatbots, but as structured systems with states, exceptions, and feedback loops.",
-                    "feat-label": "Featured Project",
-                    "feat-desc": "A workplace AI assistant based on Feishu bot interaction, designed for document summarization, meeting notes, task organization, and structured output in enterprise collaboration scenarios.",
-                    "feat-note": "The goal is not to replace workplace tools, but to reduce the cost of finding information, summarizing context, and turning scattered messages into clear next steps.",
-                    "f1-desc": "Summarize long documents into key points, risks, and follow-up actions.",
-                    "f2-desc": "Turn meeting content into structured summaries, decisions, and task lists.",
-                    "f3-desc": "Extract action items from conversations and organize them by owner, priority, and status.",
-                    "f4-desc": "Generate reusable formats for reports, PRD drafts, review notes, and project updates.",
-                    "flow-title": "Product Workflow Lifecycle",
-                    "step-1": "Message / File Input",
-                    "step-2": "Intent Understanding",
-                    "step-3": "Tool or Prompt Routing",
-                    "step-4": "Structured Generation",
-                    "step-5": "User Review",
-                    "step-6": "Follow-up Action",
-                    "think-title": "Product Thinking",
-                    "t1-desc": "A chatbot is flexible, but workplace tasks need stable output formats and repeatable processes.",
-                    "decision-lbl": "Decision",
-                    "t1-dec": "Design around common workplace workflows instead of open-ended chatting.",
-                    "t2-desc": "AI can summarize and organize quickly, but workplace decisions still need human confirmation.",
-                    "t2-dec": "Let AI prepare structured drafts, while users keep the final review and decision.",
-                    "t3-desc": "Enterprise AI becomes more useful with more context, but workplace data requires clear permission boundaries.",
-                    "t3-dec": "Treat permission and data scope as part of the product design, not just a technical detail.",
-                    "exp-title": "Other AI Experiments",
-                    "exp1-desc": "An AI-guided onboarding assistant for new employees, helping them understand company policies, internal tools, team workflows, role-based tasks, and common questions.",
-                    "exp2-desc": "An AI job search assistant covering JD analysis, resume matching, resume editing, interview preparation, and interview review.",
-                    "contact-title": "Still learning, still building, still making things clearer.",
-                    "contact-desc": "I’m open to product roles in AI, workplace productivity, onboarding workflows, and B2B SaaS. I’m also collecting feedback on my AI workflow experiments.",
-                    "btn-contact": "Contact Me",
-                    "btn-resume": "View Resume",
-                    "btn-projects": "View Projects",
-                    "footer-text": "Designed and built as an AI workflow portfolio project by Suli."
-                },
-                zh: {
-                    "nav-intro": "介绍",
-                    "nav-direction": "方向",
-                    "nav-featured": "主项目",
-                    "nav-experiments": "实验项目",
-                    "nav-contact": "联系",
-                    "hero-status": "搭建中 · 学习中 · 开放机会中",
-                    "hero-title": "Hi，我是 Suli。<br>我正在用 AI，<br>让混乱的流程清晰一点。",
-                    "hero-subtitle": "产品经理，正在探索企业 AI 助手、入职流程、求职工具和结构化决策产品。",
-                    "tag-1": "AI 产品",
-                    "tag-2": "Workflow 设计",
-                    "tag-3": "企业 AI",
-                    "tag-4": "入职助手",
-                    "tag-5": "求职工具",
-                    "build-title": "我正在围绕什么构建",
-                    "build-lead": "我关注 AI 如何帮助人们把分散的信息、重复的任务和不清晰的决策，拆解成更结构化的流程。",
-                    "c1-title": "Workplace AI",
-                    "c1-body": "面向企业协作场景的 AI 助手，用于文档总结、会议纪要、任务整理和结构化输出。",
-                    "c2-title": "Onboarding Workflow",
-                    "c2-body": "面向新员工入职场景，通过 AI 整合制度文档、流程指引、岗位任务和常见问答。",
-                    "c3-title": "Job Search AI",
-                    "c3-body": "围绕 JD 分析、简历匹配、面试准备和面试复盘的 AI 求职工具。",
-                    "build-note": "过去的 B端流程系统经历，让我更倾向于把 AI 产品看作有状态、有异常处理、有反馈闭环的结构化系统，而不只是一个聊天框。",
-                    "feat-label": "主项目展示",
-                    "feat-desc": "一个基于飞书机器人入口的企业 AI 工作助手，面向企业协作场景，支持文档总结、会议纪要、任务整理和结构化输出。",
-                    "feat-note": "这个项目不是为了替代企业工具，而是降低信息查找、上下文整理和待办提炼的成本，把分散信息转成更清晰的下一步行动。",
-                    "f1-desc": "将长文档总结为关键结论、风险点和后续动作。",
-                    "f2-desc": "将会议内容整理为结构化纪要、决策结论和任务清单。",
-                    "f3-desc": "从对话中提取待办，并按负责人、优先级和状态进行整理。",
-                    "f4-desc": "生成可复用的报告、PRD 草稿、评审记录和项目进展格式。",
-                    "flow-title": "产品业务全生命周期流程",
-                    "step-1": "消息 / 文件输入",
-                    "step-2": "意图理解",
-                    "step-3": "工具或 Prompt 路由",
-                    "step-4": "结构化生成",
-                    "step-5": "用户确认",
-                    "step-6": "后续动作",
-                    "think-title": "产品思考",
-                    "t1-desc": "聊天框很灵活，但企业任务更需要稳定的输出格式和可复用流程。",
-                    "decision-lbl": "决定",
-                    "t1-dec": "围绕高频工作流设计，而不是只做开放式聊天。",
-                    "t2-desc": "AI 可以快速总结和整理，但企业协作中的关键决策仍需要人工确认。",
-                    "t2-dec": "让 AI 先生成结构化草稿，但最终确认和决策保留给用户。",
-                    "t3-desc": "企业 AI 拥有更多上下文会更有用，但企业数据也需要明确的权限边界。",
-                    "t3-dec": "把权限和数据范围当成产品设计的一部分，而不是单纯的技术细节。",
-                    "exp-title": "其他 AI 实验项目",
-                    "exp1-desc": "面向新员工的 AI 入职助手，帮助新人理解公司制度、内部工具、团队流程、岗位任务和常见问题。",
-                    "exp2-desc": "一个 AI 求职陪跑系统，覆盖 JD 分析、简历匹配、简历编辑、面试准备和面试复盘。",
-                    "contact-title": "还在学习，还在搭建，也还在把事情变清楚。",
-                    "contact-desc": "我正在关注 AI 产品、企业提效工具、入职流程和 B端 SaaS 方向，也在为自己的 AI Workflow 实验收集反馈。",
-                    "btn-contact": "联系我",
-                    "btn-resume": "查看简历",
-                    "btn-projects": "查看项目",
-                    "footer-text": "由 Suli 设计并搭建，作为 AI Workflow 作品集项目展示。"
-                }
-            };
+        const translations = {
+            'en': {
+                'hero-status': 'STATUS: BUILDING · LEARNING · OPEN TO WORK',
+                'hero-title': 'Hi, I\'m Suli.<br>I make messy workflows<br>a little easier with AI.',
+                'hero-subtitle': 'Product manager exploring AI assistants, onboarding workflows, job search tools, and structured decision-making.',
+                'tag-1': 'AI Product',
+                'tag-2': 'Workflow Design',
+                'tag-3': 'Workplace AI',
+                'tag-4': 'Onboarding',
+                'tag-5': 'Job Search Tools',
+                'build-title': 'What I\'m Building Around',
+                'build-lead': 'I’m interested in how AI can help people turn scattered information, repetitive tasks, and unclear decisions into structured workflows.',
+                'c1-title': 'Workplace AI',
+                'c1-body': 'AI assistants for document summarization, meeting notes, task organization, and structured workplace outputs.',
+                'c2-title': 'Onboarding Workflow',
+                'c2-body': 'AI-guided onboarding for new employees, covering company knowledge, process guidance, role-based tasks, and common Q&A.',
+                'c3-title': 'Job Search AI',
+                'c3-body': 'AI tools for JD analysis, resume matching, interview preparation, and post-interview review.',
+                'build-note': 'My B2B workflow background helps me think about AI products not as chatbots, but as structured systems with states, exceptions, and feedback loops.',
+                'feat-title': 'Featured Project',
+                'feat-tag': 'Workplace AI Assistant',
+                'feat-name': 'Workplace AI Assistant',
+                'feat-desc': 'A workplace AI assistant based on Feishu bot interaction, designed for document summarization, meeting notes, task organization, and structured output in enterprise collaboration scenarios.',
+                'feat-note': 'The goal is not to replace workplace tools, but to reduce the cost of finding information, summarizing context, and turning scattered messages into clear next steps.',
+                'f1-title': 'Document Summary',
+                'f1-desc': 'Summarize long documents into key points, risks, and follow-up actions.',
+                'f2-title': 'Meeting Notes',
+                'f2-desc': 'Turn meeting content into structured summaries, decisions, and task lists.',
+                'f3-title': 'Task Organizer',
+                'f3-desc': 'Extract action items from conversations and organize them by owner, priority, and status.',
+                'f4-title': 'Structured Output',
+                'f4-desc': 'Generate reusable formats for reports, PRD drafts, review notes, and project updates.',
+                'flow-title': 'Product Workflow Pipeline',
+                'step-1': 'Message / File Input',
+                'step-2': 'Intent Understanding',
+                'step-3': 'Tool or Prompt Routing',
+                'step-4': 'Structured Generation',
+                'step-5': 'User Review',
+                'step-6': 'Follow-up Action',
+                'think-title': 'Product Thinking',
+                't1-title': 'Chatbot vs. Workflow',
+                't1-desc': 'A chatbot is flexible, but workplace tasks need stable output formats and repeatable processes.',
+                'decision-lbl': 'Decision',
+                't1-dec': 'Design around common workplace workflows instead of open-ended chatting.',
+                't2-title': 'Automation vs. Human Review',
+                't2-desc': 'AI can summarize and organize quickly, but workplace decisions still need human confirmation.',
+                't2-dec': 'Let AI prepare structured drafts, while users keep the final review and decision.',
+                't3-title': 'Knowledge Access vs. Permission Boundary',
+                't3-desc': 'Enterprise AI becomes more useful with more context, but workplace data requires clear permission boundaries.',
+                't3-dec': 'Treat permission and data scope as part of the product design, not just a technical detail.',
+                'exp-title': 'Other AI Experiments',
+                'exp1-title': 'Onboarding Copilot｜新员工入职助手',
+                'exp1-desc': 'An AI-guided onboarding assistant for new employees, helping them understand company policies, internal tools, team workflows, role-based tasks, and common questions.',
+                'exp2-title': 'OfferPilot｜AI Job Search Copilot',
+                'exp2-desc': 'An AI job search assistant covering JD analysis, resume matching, resume editing, interview preparation, and interview review.',
+                'contact-title': 'Still learning, still building, still making things clearer.',
+                'contact-desc': 'I’m open to product roles in AI, workplace productivity, onboarding workflows, and B2B SaaS. I’m also collecting feedback on my AI workflow experiments.',
+                'btn-contact': 'Contact Me',
+                'btn-resume': 'View Resume',
+                'btn-projects': 'View Projects',
+                'footer-text': 'Designed and built as an AI workflow portfolio project by Suli.'
+            },
+            'zh': {
+                'hero-status': '状态：搭建中 · 学习中 · 开放机会中',
+                'hero-title': 'Hi，我是 Suli。<br>我正在用 AI，<br>让混乱的流程清晰一点。',
+                'hero-subtitle': '产品经理，正在探索企业 AI 助手、入职流程、求职工具和结构化决策产品。',
+                'tag-1': 'AI 产品',
+                'tag-2': 'Workflow 设计',
+                'tag-3': '企业 AI',
+                'tag-4': '入职助手',
+                'tag-5': '求职工具',
+                'build-title': '我正在围绕什么构建',
+                'build-lead': '我关注 AI 如何帮助人们把分散的信息、重复的任务和不清晰的决策，拆解成更结构化的流程。',
+                'c1-title': '企业 AI 助手',
+                'c1-body': '面向企业协作场景的 AI 助手，用于文档总结、会议纪要、任务整理和结构化输出。',
+                'c2-title': '入职工作流',
+                'c2-body': '面向新员工入职场景，通过 AI 整合制度文档、流程指引、岗位任务和常见问答。',
+                'c3-title': 'AI 求职工具',
+                'c3-body': '围绕 JD 分析、简历匹配、面试准备和面试复盘的 AI 求职工具。',
+                'build-note': '过去的 B端流程系统经历，让我更倾向于把 AI 产品看作有状态、有异常处理、有反馈闭环的结构化系统，而不只是一个聊天框。',
+                'feat-title': '主项目展示',
+                'feat-tag': '企业 AI 工作助手',
+                'feat-name': 'Workplace AI Assistant｜企业 AI 工作助手',
+                'feat-desc': '一个基于飞书机器人入口的企业 AI 工作助手，面向企业协作场景，支持文档总结、会议纪要、任务整理和结构化输出。',
+                'feat-note': '这个项目不是为了替代企业工具，而是降低信息查找、上下文整理和待办提炼的成本，把分散信息转成更清晰的下一步行动。',
+                'f1-title': '文档总结',
+                'f1-desc': '将长文档总结为关键结论、风险点和后续动作。',
+                'f2-title': '会议纪要',
+                'f2-desc': '将会议内容整理为结构化纪要、决策结论和任务清单。',
+                'f3-title': '任务整理',
+                'f3-desc': '从对话中提取待办，并按负责人、优先级和状态进行整理。',
+                'f4-title': '结构化输出',
+                'f4-desc': '生成可复用的报告、PRD 草稿、评审记录和项目进展格式。',
+                'flow-title': '产品生命周期流程',
+                'step-1': '消息 / 文件输入',
+                'step-2': '意图理解',
+                'step-3': '工具或 Prompt 路由',
+                'step-4': '结构化生成',
+                'step-5': '用户确认',
+                'step-6': '后续动作',
+                'think-title': '产品思考',
+                't1-title': '聊天框 vs 工作流',
+                't1-desc': '聊天框很灵活，但企业任务更需要稳定的输出格式和可复用流程。',
+                'decision-lbl': '决策',
+                't1-dec': '围绕高频工作流设计，而不是只做开放式聊天。',
+                't2-title': '自动化 vs 人工确认',
+                't2-desc': 'AI 可以快速总结和整理，但企业协作中的关键决策仍需要人工确认。',
+                't2-dec': '让 AI 先生成结构化草稿，但最终确认和决策保留给用户。',
+                't3-title': '知识获取 vs 权限边界',
+                't3-desc': '企业 AI 拥有更多上下文会更有用，但企业数据也需要明确的权限边界。',
+                't3-dec': '把权限和数据范围当成产品设计的一部分，而不是单纯的技术细节。',
+                'exp-title': '其他 AI 实验项目',
+                'exp1-title': 'Onboarding Copilot｜新员工入职助手',
+                'exp1-desc': '面向新员工的 AI 入职助手，帮助新人理解公司制度、内部工具、团队流程、岗位任务和常见问题。',
+                'exp2-title': 'OfferPilot｜AI 求职陪跑系统',
+                'exp2-desc': '一个 AI 求职陪跑系统，覆盖 JD 分析、简历匹配、简历编辑、面试准备和面试复盘。',
+                'contact-title': '还在学习，还在搭建，也还在把事情变清楚。',
+                'contact-desc': '我正在关注 AI 产品、企业提效工具、入职流程和 B端 SaaS 方向，也在为自己的 AI Workflow 实验收集反馈。',
+                'btn-contact': '联系我',
+                'btn-resume': '查看简历',
+                'btn-projects': '查看项目',
+                'footer-text': '由 Suli 设计并搭建，作为 AI Workflow 作品集项目展示。'
+            }
+        };
 
-            const btnEn = document.getElementById('btn-en');
-            const btnZh = document.getElementById('btn-zh');
+        const btnEn = document.getElementById('btn-en');
+        const btnZh = document.getElementById('btn-zh');
 
-            // 路由翻译调度引擎
-            function translatePage(lang) {
-                document.querySelectorAll('[data-i18n]').forEach(element => {
-                    const key = element.getAttribute('data-i18n');
-                    if (i18nDictionary[lang] && i18nDictionary[lang][key]) {
-                        const translation = i18nDictionary[lang][key];
-                        // 兼容换行符的处理
-                        if (translation.includes('<br>')) {
-                            element.innerHTML = translation;
-                        } else {
-                            element.textContent = translation;
-                        }
-                    }
-                });
-                // 更新 HTML 标签属性
-                document.documentElement.lang = lang;
+        function setLanguage(lang) {
+            // Update active states on switcher buttons
+            if (lang === 'zh') {
+                btnZh.classList.add('active');
+                btnEn.classList.remove('active');
+            } else {
+                btnEn.classList.add('active');
+                btnZh.classList.remove('active');
             }
 
-            // 事件绑定
-            btnEn.addEventListener('click', () => {
-                if(!btnEn.classList.contains('active')) {
-                    btnEn.classList.add('active');
-                    btnZh.classList.remove('active');
-                    translatePage('en');
+            // Iterate over all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
                 }
             });
+        }
 
-            btnZh.addEventListener('click', () => {
-                if(!btnZh.classList.contains('active')) {
-                    btnZh.classList.add('active');
-                    btnEn.classList.remove('active');
-                    translatePage('zh');
-                }
-            });
+        // Event Listeners
+        btnEn.addEventListener('click', () => setLanguage('en'));
+        btnZh.addEventListener('click', () => setLanguage('zh'));
+
+        // Default on boot
+        window.addEventListener('DOMContentLoaded', () => {
+            setLanguage('en');
         });
     </script>
 </body>
